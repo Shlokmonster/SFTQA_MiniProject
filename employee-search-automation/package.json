@@ -1,0 +1,25 @@
+{
+  "name": "employee-search-automation",
+  "version": "1.0.0",
+  "description": "College Software Testing Mini Project - Problem Statement 1: Employee Search Project using Playwright and Page Object Model",
+  "main": "playwright.config.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report"
+  },
+  "keywords": [
+    "playwright",
+    "pom",
+    "orangehrm",
+    "software-testing",
+    "qa-automation"
+  ],
+  "author": "Shlok Kadam",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "dotenv": "^18.0.10"
+  }
+}
