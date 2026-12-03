@@ -7,7 +7,8 @@ Automated test suite for **Problem Statement 1 – Employee Search Project** aga
 ## Project Structure
 
 ```text
-employee-search-selenium-java/
+SFTQA_MiniProject/
+├── .github/workflows/maven-ci.yml        # GitHub Actions CI workflow
 ├── pom.xml
 ├── testng.xml
 ├── src/
@@ -49,9 +50,10 @@ employee-search-selenium-java/
 
 ## Running the Tests
 
-1. Navigate to the Java project directory:
+1. Clone the repository and navigate to the project root:
    ```bash
-   cd employee-search-selenium-java
+   git clone https://github.com/Shlokmonster/SFTQA_MiniProject.git
+   cd SFTQA_MiniProject
    ```
 2. Run the full suite in **headless Chrome** (default):
    ```bash

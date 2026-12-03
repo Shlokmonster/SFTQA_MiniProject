@@ -23,13 +23,12 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
-          cache-dependency-path: employee-search-selenium-java/pom.xml
+          cache-dependency-path: pom.xml
 
       - name: Setup Chrome
         uses: browser-actions/setup-chrome@v1
 
       - name: Run Maven TestNG Suite (Headless Chrome)
-        working-directory: employee-search-selenium-java
         run: mvn -B test -Dheadless=true
 
       - name: Upload ExtentReport, Screenshots & Surefire Reports
@@ -38,7 +37,8 @@ jobs:
         with:
           name: test-reports-and-screenshots
           path: |
-            employee-search-selenium-java/reports/ExtentReport.html
-            employee-search-selenium-java/screenshots/
-            employee-search-selenium-java/target/surefire-reports/
+            reports/ExtentReport.html
+            screenshots/
+            target/surefire-reports/
           retention-days: 14
+
