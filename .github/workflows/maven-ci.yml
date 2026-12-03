@@ -1,0 +1,44 @@
+name: OrangeHRM Selenium TestNG CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  selenium-tests:
+    name: Run Selenium TestNG Suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: employee-search-selenium-java/pom.xml
+
+      - name: Setup Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Run Maven TestNG Suite (Headless Chrome)
+        working-directory: employee-search-selenium-java
+        run: mvn -B test -Dheadless=true
+
+      - name: Upload ExtentReport, Screenshots & Surefire Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports-and-screenshots
+          path: |
+            employee-search-selenium-java/reports/ExtentReport.html
+            employee-search-selenium-java/screenshots/
+            employee-search-selenium-java/target/surefire-reports/
+          retention-days: 14
